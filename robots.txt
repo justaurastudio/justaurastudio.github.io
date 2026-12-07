@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://justaurastudio.github.io/sitemap.xml
