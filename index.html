@@ -211,9 +211,16 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 /* Hero a pantalla completa. */
 .hero{min-height:100svh;background-position:center top}
 @media(max-width:650px){.hero{min-height:92svh;background-position:center top}}
+.hero-inner .hero-disciplines{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(12px,2vw,28px);max-width:none}
+.hero-disciplines span+span::before{content:"·";margin-right:clamp(12px,2vw,28px);color:#e8bc93}
+@media(max-width:650px){
+  .hero-inner .hero-disciplines{display:grid;grid-template-columns:auto auto;column-gap:16px}
+  .hero-disciplines span+span::before{content:none}
+  .hero-disciplines span:last-child{grid-column:1/-1}
+}
 </style>
 <main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.png" alt="JustAura Studio"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
-<div class="hero-inner"><p>Dirección creativa · Motion design · Producción audiovisual</p>
+<div class="hero-inner"><p class="hero-disciplines"><span>Dirección creativa</span> <span>Motion design</span> <span>Producción audiovisual</span></p>
 <h1 id="hero-title" lang="en">Designed to be felt</h1>
 <a class="hero-action" href="#inicio">Ver showreel <span aria-hidden="true">↓</span></a>
 </div></section>
