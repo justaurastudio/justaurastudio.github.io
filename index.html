@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>JustAura Studio | Motion design y producción audiovisual</title>
+<link rel="preload" as="image" href="cobre-assets/hero-cobre-movil.webp" media="(max-width: 650px)">
+<link rel="preload" as="image" href="cobre-assets/hero-cobre.webp" media="(min-width: 651px)">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:title" content="JustAura Studio | Motion design y producción audiovisual">
+<meta name="twitter:description" content="Showreels y proyectos de dirección creativa, motion design y producción audiovisual de Jordy Alejandro.">
+<meta name="twitter:image" content="https://justaurastudio.github.io/cobre-assets/justaura-compartir.jpg">
 <link rel="canonical" href="https://justaurastudio.github.io/">
 <meta name="description" content="Portafolio de Jordy Alejandro. Dirección creativa, motion design y producción audiovisual para marcas. Explora el showreel y cuatro proyectos completos.">
 <meta property="og:type" content="website">
@@ -121,7 +127,7 @@ header{position:static;padding:0;border-bottom:1px solid #44414a;background:none
 .projects .case{padding:0;overflow:hidden}
 .projects .case video{grid-area:media;width:100%}
 .case-copy{grid-area:copy;padding:clamp(16px,3vw,42px)}
-.case-copy img{width:100%;display:block;margin-top:24px}
+.case-copy img{width:100%;height:auto;display:block;margin-top:24px}
 .projects .bio{background:#391219;grid-template:"media media" auto "copy copy" auto / 1fr 1fr;gap:0}
 .projects .eco{background:#18251e;grid-template:"copy media" auto / minmax(0,1fr) minmax(0,1.5fr);gap:0;align-items:center}
 .projects .case h3{font-size:clamp(36px,6vw,80px);margin:0 0 12px}
@@ -218,8 +224,9 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
   .hero-disciplines span+span::before{content:none}
   .hero-disciplines span:last-child{grid-column:1/-1}
 }
+.contact-form{display:grid;gap:14px;max-width:520px;margin-bottom:28px}.contact-form label{display:grid;gap:6px}.contact-form input,.contact-form textarea{font:inherit;color:inherit;background:#17140f;border:1px solid #74716a;padding:10px;width:100%}.contact-form textarea{min-height:110px}.contact-form button{min-height:44px;justify-self:start}
 </style>
-<main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.png" alt="JustAura Studio"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
+<main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.webp" alt="JustAura Studio" width="440" height="160"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
 <div class="hero-inner"><p class="hero-disciplines"><span>Dirección creativa</span> <span>Motion design</span> <span>Producción audiovisual</span></p>
 <h1 id="hero-title" lang="en">Designed to be felt</h1>
 <a class="hero-action" href="#inicio">Ver showreel <span aria-hidden="true">↓</span></a>
@@ -234,12 +241,12 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
   </div>
 </section>
 <div class="opening"><h2>Showreel</h2><section class="reel" id="inicio" aria-label="Showreel"><div class="screen"><button class="cover" type="button"><span class="play-icon" aria-hidden="true">▶</span><small>Reproducir showreel</small></button>
-<video controls muted playsinline preload="metadata" aria-label="Showreel de JustAura Studio"></video></div>
+<video controls muted playsinline preload="none" aria-label="Showreel de JustAura Studio"></video></div>
 <p class="media-status" role="status" hidden></p>
-<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article class="case bio" id="biovantix"><video controls playsinline preload="none" poster="cobre-assets/bio-producto.jpg" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"><track kind="captions" src="cobre-assets/biovantix-es.vtt" srclang="es" label="Español"></video><div class="case-copy"><h3>Biovantix</h3><p class="project-meta">47 s · Comercial de producto · Creación integral</p><p>Una línea de productos presentada a través de color, tipografía y movimiento.</p></div></article>
-<article class="case eco" id="eco-scan"><video controls playsinline preload="none" poster="cobre-assets/eco-scan.jpg" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><div class="case-copy"><h3>Eco Scan</h3><p class="project-meta">1 min · Diseño de interfaz · Creación integral</p><p>Del giro del teléfono a la lectura del producto en pantalla.</p><img src="cobre-assets/eco-detalle.jpg" alt="Teléfono en movimiento en Eco Scan" loading="lazy"></div></article>
-<article class="case protocolo" id="protocolo-cero"><video controls playsinline preload="none" poster="cobre-assets/protocolo.jpg" src="videos/PROTOCOLO CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video><div class="case-copy"><h3>Protocolo Cero</h3><p class="project-meta">10 s · Narrativa y efectos visuales · Creación integral</p><p>Un escaneo invade el plano y se rompe en partículas.</p></div></article>
-<article class="case sanando" id="sanando-en-voz-alta"><video controls playsinline preload="none" poster="cobre-assets/sanando.jpg" src="videos/sanando_en_voz_alta_v1 (2160p).mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video><div class="case-copy"><h3>Sanando en Voz Alta</h3><p class="project-meta">10 s · Adaptación del logo y animación</p><p>Recibí el logo original, lo corregí y adapté para animarlo.</p><img src="cobre-assets/sanando-relieve.jpg" alt="Relieve del logo antes del revelado" loading="lazy"></div></article></div></section>
+<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article class="case bio" id="biovantix"><video controls playsinline preload="none" poster="cobre-assets/bio-producto.webp" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"><track kind="captions" src="cobre-assets/biovantix-es.vtt" srclang="es" label="Español"></video><div class="case-copy"><h3>Biovantix</h3><p class="project-meta">47 s · Comercial de producto · Creación integral</p><p>Una línea de productos presentada a través de color, tipografía y movimiento.</p></div></article>
+<article class="case eco" id="eco-scan"><video controls playsinline preload="none" poster="cobre-assets/eco-scan.webp" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><div class="case-copy"><h3>Eco Scan</h3><p class="project-meta">1 min · Diseño de interfaz · Creación integral</p><p>Del giro del teléfono a la lectura del producto en pantalla.</p><img src="cobre-assets/eco-detalle.webp" alt="Teléfono en movimiento en Eco Scan" loading="lazy" width="900" height="506"></div></article>
+<article class="case protocolo" id="protocolo-cero"><video controls playsinline preload="none" poster="cobre-assets/protocolo.webp" src="videos/PROTOCOLO CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video><div class="case-copy"><h3>Protocolo Cero</h3><p class="project-meta">10 s · Narrativa y efectos visuales · Creación integral</p><p>Un escaneo invade el plano y se rompe en partículas.</p></div></article>
+<article class="case sanando" id="sanando-en-voz-alta"><video controls playsinline preload="none" poster="cobre-assets/sanando.webp" src="videos/sanando_en_voz_alta_v1 (2160p).mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video><div class="case-copy"><h3>Sanando en Voz Alta</h3><p class="project-meta">10 s · Adaptación del logo y animación</p><p>Recibí el logo original, lo corregí y adapté para animarlo.</p><img src="cobre-assets/sanando-relieve.webp" alt="Relieve del logo antes del revelado" loading="lazy" width="900" height="506"></div></article></div></section>
 <section class="work studio-process" aria-labelledby="proceso">
   <h2 id="proceso">Cómo trabajo</h2>
   <ol class="studio-grid">
@@ -251,8 +258,9 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 </section>
 <section class="work" aria-labelledby="contacto"><h2 id="contacto">Contacto</h2><p class="contact-lead">Cuéntame qué necesitas producir, para qué plataforma y cuándo debe estar listo.</p><a class="hero-action contact-action" href="mailto:justaura.studio@gmail.com">Iniciar un proyecto</a><div class="contacts"><div><h3>JustAura Studio</h3><a href="mailto:justaura.studio@gmail.com">justaura.studio@gmail.com</a><a href="https://www.instagram.com/justaura.studio/">Instagram · @justaura.studio</a></div><div><h3>Jordy Alejandro</h3><a href="mailto:jordyalejandro1994@gmail.com">jordyalejandro1994@gmail.com</a><a href="https://www.instagram.com/jordy_alejandr0/">Instagram · @jordy_alejandr0</a></div></div></section></main>
 <script>
+
 const films = {
- h: {file:'videos/JUST_AURA_SHOWREEL_HORIZONTAL_V13.mp4', poster:'cobre-assets/horizontal.jpg', label:'Showreel · 30 s'},
+ h: {file:'videos/JUST_AURA_SHOWREEL_HORIZONTAL_V13.mp4', poster:'cobre-assets/horizontal.webp', label:'Showreel · 30 s'},
  v: {file:'videos/JustAura-Vertical-Ghost-V3.mp4', poster:'cobre-assets/portada-vertical.webp', label:'Showreel · 20 s'}
 };
 const player = document.querySelector('video');
@@ -309,4 +317,4 @@ document.addEventListener('play', event => {
    if (video !== event.target && !video.paused) video.pause();
  }
 }, true);
-</script></html>
+</script><script src="integraciones.js" defer></script></html>
