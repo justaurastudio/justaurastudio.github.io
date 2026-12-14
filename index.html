@@ -175,7 +175,7 @@ main{max-width:1560px;padding-inline:clamp(18px,5vw,82px)}
 @media(max-width:760px){.opening{grid-template-columns:1fr}.lead p{margin-top:14px}.protocolo .case-copy{display:block}}
 
 header{position:absolute;top:0;height:80px;padding-inline:clamp(18px,5vw,82px);left:0;right:0;border-color:#ffffff36;background:#10100e48;z-index:2}
-.hero{margin-inline:calc(-1 * clamp(18px,5vw,82px));min-height:min(780px,88svh);display:grid;align-items:end;background:url(cobre-assets/hero-cobre.webp) center/cover}
+.hero{margin-inline:calc(-1 * clamp(18px,5vw,82px));min-height:min(780px,88svh);display:grid;align-items:end}
 .hero-inner{padding:112px clamp(22px,7vw,110px) clamp(48px,8vw,110px)}
 .hero h1{font:normal clamp(68px,11vw,160px)/.82 Georgia,serif;letter-spacing:-.09em;margin:24px 0 32px}
 .hero h1 em{color:#e8bc93;font-weight:normal}
@@ -211,7 +211,6 @@ body,header,.opening,.work,.screen,video{background-color:var(--fondo)}
 }
 nav[aria-label="Formato del showreel"] button{min-height:44px}
 .media-status{color:#ece8df;margin:12px 0 0}
-@media(max-width:650px){.hero{background-image:url(cobre-assets/hero-cobre-movil.webp);background-position:center}}
 .case-copy .project-meta{font-size:.875rem;margin:0 0 .75rem;color:#bdbbb2}
 .studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 44px;padding:0;margin:0;list-style:none}
 .studio-grid h3{margin:0 0 8px;font-size:clamp(19px,2.2vw,28px);font-weight:500}
@@ -223,8 +222,54 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 /* Portada y proyectos seleccionados. */
 .hero {
   min-height: clamp(520px, 77svh, 740px);
-  background-image: linear-gradient(90deg, #0b0806ef 0%, #0b080695 29%, transparent 68%), url(cobre-assets/hero-cobre.webp);
-  background-position: center top;
+  --copper-image: url(cobre-assets/hero-cobre.webp);
+  --hero-shade: linear-gradient(90deg, #0b0806ef 0%, #0b080695 29%, transparent 68%);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.hero-copper {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: var(--copper-image) center top / cover no-repeat;
+  transform-origin: 58% 24%;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--hero-shade);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copper { animation: copper-drift 5.2s ease-in-out .2s both; }
+  @keyframes copper-drift {
+    0%, 100% { transform: none; }
+    48% { transform: translateY(-4px) scale(1.025); }
+  }
+  @supports (mask-mode: luminance) {
+    .copper-glint {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      mask: var(--copper-image) luminance center top / cover no-repeat;
+    }
+    .copper-glint::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 33%, #e3a36b28 44%, #ffe1ae9c 49%, #fff3d7df 50%, #e3a36b32 53%, transparent 63%);
+      animation: copper-glint 3.4s ease-in-out .8s both;
+    }
+    @keyframes copper-glint {
+      0% { opacity: 0; transform: translateX(-72%); }
+      24%, 76% { opacity: .72; }
+      100% { opacity: 0; transform: translateX(72%); }
+    }
+  }
 }
 .hero-inner {
   justify-items: start;
@@ -308,7 +353,8 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 @media (max-width: 650px) {
   .hero {
     min-height: clamp(455px, 65svh, 555px);
-    background-image: linear-gradient(0deg, #0b0806 5%, #0b080688 49%, transparent 76%), url(cobre-assets/hero-cobre-movil.webp);
+    --copper-image: url(cobre-assets/hero-cobre-movil.webp);
+    --hero-shade: linear-gradient(0deg, #0b0806 5%, #0b080688 49%, transparent 76%);
   }
   .hero-inner { padding-block: 112px 30px; }
   .hero-inner h1 { font-size: clamp(52px, 14vw, 84px); margin-bottom: 18px; }
@@ -321,6 +367,7 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 </head>
 <body>
 <main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.webp" alt="JustAura Studio" width="440" height="160"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
+<div class="hero-copper" aria-hidden="true"><div class="copper-glint"></div></div>
 <div class="hero-inner">
 <p class="hero-disciplines">Dirección creativa, motion design y producción audiovisual para marcas.</p>
 <h1 id="hero-title" lang="en"><span class="hero-title-line">Designed</span> <span class="hero-title-line">to be <em>felt</em></span></h1>
