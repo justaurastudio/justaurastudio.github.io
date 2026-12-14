@@ -220,28 +220,123 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 .contact-email{margin:0 0 28px;min-height:44px}
 @media(max-width:650px){.studio-grid{grid-template-columns:1fr}}
 .service-example{display:inline-flex;align-items:center;min-height:44px;color:#f3ede0;text-underline-offset:4px}.case[id]{scroll-margin-top:20px}
-/* Hero a pantalla completa. */
-.hero{min-height:100svh;background-position:center top}
-@media(max-width:650px){.hero{min-height:92svh;background-position:center top}}
-.hero-inner .hero-disciplines{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px clamp(12px,2vw,28px);max-width:none}
-.hero-disciplines span+span::before{content:"·";margin-right:clamp(12px,2vw,28px);color:#e8bc93}
-@media(max-width:650px){
-  .hero-inner .hero-disciplines{display:grid;grid-template-columns:auto auto;column-gap:16px}
-  .hero-disciplines span+span::before{content:none}
-  .hero-disciplines span:last-child{grid-column:1/-1}
+/* Portada y proyectos seleccionados. */
+.hero {
+  min-height: clamp(480px, 75svh, 720px);
+  background-position: center top;
+}
+.hero-inner { padding: clamp(116px, 18svh, 175px) 18px clamp(38px, 6svh, 68px); }
+.hero-inner h1 { font-size: clamp(58px, 8.4vw, 126px); text-shadow: 0 2px 18px #0b0a0970; }
+.hero-inner .hero-disciplines { max-width: 65ch; margin-bottom: 20px; }
+.hero-actions .hero-action { min-height: 44px; gap: 10px; }
+.hero-action-primary { background: #f4ead4; color: #181312; }
+.hero-action-primary:hover { background: #e8bc93; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }
+.portfolio { padding-top: clamp(22px, 4vw, 52px); }
+.portfolio > h2 {
+  font: normal clamp(31px, 5vw, 62px)/1 Georgia, serif;
+  letter-spacing: -.045em;
+  margin: 0 0 clamp(15px, 2.4vw, 28px);
+  scroll-margin-top: 24px;
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 4vw, 48px) clamp(14px, 2vw, 26px);
+}
+.portfolio-card { min-width: 0; scroll-margin-top: 24px; }
+.portfolio-featured { grid-column: 1 / -1; }
+.portfolio-link { display: block; color: inherit; text-decoration: none; }
+.portfolio-frame { aspect-ratio: 16 / 9; background: #15110e; overflow: hidden; }
+.portfolio-frame img, .portfolio-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+.portfolio-link img { transition: transform .35s ease; }
+.portfolio-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 12px;
+}
+.portfolio-caption h3 {
+  margin: 0;
+  font: normal clamp(25px, 3vw, 41px)/1.02 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.portfolio-featured h3 { font-size: clamp(36px, 5vw, 68px); }
+.portfolio-caption p { margin: 5px 0 0; color: #d2cbc1; font-size: .875rem; }
+.portfolio-caption span { color: #e8bc93; font-size: 1.25rem; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-link:hover img { transform: scale(1.025); }
+}
+@media (max-width: 760px) {
+  .portfolio-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 650px) {
+  .hero { min-height: clamp(425px, 64svh, 550px); background-position: center top; }
+  .hero-inner { padding-block: 108px 32px; }
+  .hero-inner h1 { font-size: clamp(43px, 12.5vw, 72px); }
+  .hero-inner .hero-disciplines { max-width: 29ch; }
+  .hero-actions { gap: 8px; }
+  .hero-actions .hero-action { padding-inline: 12px; font-size: .875rem; }
 }
 .contact-form{scroll-margin-top:24px;display:grid;gap:14px;max-width:520px;margin-bottom:28px}.contact-form label{display:grid;gap:6px}.contact-form input,.contact-form textarea{font:inherit;color:inherit;background:#17140f;border:1px solid #74716a;padding:10px;width:100%}.contact-form textarea{min-height:110px}.contact-form button{min-height:44px;justify-self:start}.contact-form :focus-visible{outline:3px solid #dfb963;outline-offset:3px}.contact-form [role=status]{margin:0}
 </style>
 </head>
 <body>
 <main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.webp" alt="JustAura Studio" width="440" height="160"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
-<div class="hero-inner"><p class="hero-disciplines"><span>Dirección creativa</span> <span>Motion design</span> <span>Producción audiovisual</span></p>
+<div class="hero-inner">
+<p class="hero-disciplines">Dirección creativa, motion design y producción audiovisual para marcas.</p>
 <h1 id="hero-title" lang="en">Designed to be felt</h1>
 <div class="hero-actions">
-  <a class="hero-action" href="#inicio">Ver showreel <span aria-hidden="true">↓</span></a>
+  <a class="hero-action hero-action-primary" href="#projects-title">Ver proyectos <span aria-hidden="true">↓</span></a>
   <a class="hero-action contact-action" href="#consulta">Hablemos de tu proyecto</a>
 </div>
 </div></section>
+<section class="work portfolio" aria-labelledby="projects-title">
+  <h2 id="projects-title">Proyectos seleccionados</h2>
+  <div class="portfolio-grid">
+    <article class="portfolio-card portfolio-featured" id="biovantix">
+      <a href="/proyectos/biovantix/" class="portfolio-link">
+        <div class="portfolio-frame"><img src="cobre-assets/bio-producto.webp" alt="" width="960" height="541" loading="lazy" decoding="async"></div>
+        <div class="portfolio-caption">
+          <div><h3>Biovantix</h3><p>Comercial de producto</p></div>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </article>
+    <article class="portfolio-card" id="eco-scan">
+      <a href="/proyectos/eco-scan/" class="portfolio-link">
+        <div class="portfolio-frame"><img src="cobre-assets/eco-scan.webp" alt="" width="720" height="406" loading="lazy" decoding="async"></div>
+        <div class="portfolio-caption">
+          <div><h3>Eco Scan</h3><p>Animación de interfaz</p></div>
+          <span aria-hidden="true">↗</span>
+        </div>
+      </a>
+    </article>
+    <article class="portfolio-card" id="protocolo-cero">
+      <div class="portfolio-frame">
+        <video controls playsinline preload="none" poster="cobre-assets/protocolo.webp" src="videos/PROTOCOLO%20CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video>
+      </div>
+      <div class="portfolio-caption"><div><h3>Protocolo Cero</h3><p>Narrativa y efectos visuales</p></div></div>
+    </article>
+    <article class="portfolio-card" id="sanando-en-voz-alta">
+      <div class="portfolio-frame">
+        <video controls playsinline preload="none" poster="cobre-assets/sanando.webp" src="videos/sanando_en_voz_alta_v1%20%282160p%29.mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video>
+      </div>
+      <div class="portfolio-caption"><div><h3>Sanando en Voz Alta</h3><p>Adaptación del logo y animación</p></div></div>
+    </article>
+  </div>
+</section>
+<div class="opening work"><h2>Showreel</h2><section class="reel" id="inicio" aria-label="Showreel"><div class="screen"><button class="cover" type="button"><span class="play-icon" aria-hidden="true">▶</span><small>Reproducir showreel</small></button>
+<video controls muted playsinline preload="none" aria-label="Showreel de JustAura Studio"></video></div>
+<p class="media-status" role="status" hidden></p>
+<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div>
 <section class="work studio-offer" aria-labelledby="servicios">
   <h2 id="servicios">Servicios</h2>
   <div class="studio-grid">
@@ -251,13 +346,6 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
     <div><h3>Narrativa audiovisual y efectos visuales</h3><p>Escenas en las que el montaje y los efectos visuales dan forma al relato.</p><a class="service-example" href="#protocolo-cero">Ver Protocolo Cero</a></div>
   </div>
 </section>
-<div class="opening"><h2>Showreel</h2><section class="reel" id="inicio" aria-label="Showreel"><div class="screen"><button class="cover" type="button"><span class="play-icon" aria-hidden="true">▶</span><small>Reproducir showreel</small></button>
-<video controls muted playsinline preload="none" aria-label="Showreel de JustAura Studio"></video></div>
-<p class="media-status" role="status" hidden></p>
-<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article class="case bio" id="biovantix"><video controls playsinline preload="none" poster="cobre-assets/bio-producto.webp" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"><track kind="captions" src="cobre-assets/biovantix-es.vtt" srclang="es" label="Español"></video><div class="case-copy"><h3>Biovantix</h3><p class="project-meta">47 s · Comercial de producto · Creación integral</p><p>Una línea de productos presentada a través de color, tipografía y movimiento.</p><a class="service-example" href="/proyectos/biovantix/">Ver el caso Biovantix</a></div></article>
-<article class="case eco" id="eco-scan"><video controls playsinline preload="none" poster="cobre-assets/eco-scan.webp" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><div class="case-copy"><h3>Eco Scan</h3><p class="project-meta">1 min · Diseño de interfaz · Creación integral</p><p>Del giro del teléfono a la lectura del producto en pantalla.</p><a class="service-example" href="/proyectos/eco-scan/">Ver el caso Eco Scan</a><img src="cobre-assets/eco-detalle.webp" alt="Teléfono en movimiento en Eco Scan" loading="lazy" width="900" height="506"></div></article>
-<article class="case protocolo" id="protocolo-cero"><video controls playsinline preload="none" poster="cobre-assets/protocolo.webp" src="videos/PROTOCOLO CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video><div class="case-copy"><h3>Protocolo Cero</h3><p class="project-meta">10 s · Narrativa y efectos visuales · Creación integral</p><p>Un escaneo invade el plano y se rompe en partículas.</p></div></article>
-<article class="case sanando" id="sanando-en-voz-alta"><video controls playsinline preload="none" poster="cobre-assets/sanando.webp" src="videos/sanando_en_voz_alta_v1 (2160p).mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video><div class="case-copy"><h3>Sanando en Voz Alta</h3><p class="project-meta">10 s · Adaptación del logo y animación</p><p>Recibí el logo original, lo corregí y adapté para animarlo.</p><img src="cobre-assets/sanando-relieve.webp" alt="Relieve del logo antes del revelado" loading="lazy" width="900" height="506"></div></article></div></section>
 <section class="work studio-process" aria-labelledby="proceso">
   <h2 id="proceso">Cómo trabajo</h2>
   <ol class="studio-grid">
@@ -282,7 +370,7 @@ const films = {
  h: {file:'videos/JUST_AURA_SHOWREEL_HORIZONTAL_V13.mp4', poster:'cobre-assets/horizontal.webp', label:'Showreel · 30 s'},
  v: {file:'videos/JustAura-Vertical-Ghost-V3.mp4', poster:'cobre-assets/portada-vertical.webp', label:'Showreel · 20 s'}
 };
-const player = document.querySelector('video');
+const player = document.querySelector('.reel video');
 const cover = document.querySelector('.cover');
 const status = document.querySelector('.media-status');
 let request = 0;
