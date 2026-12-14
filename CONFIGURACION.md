@@ -14,7 +14,7 @@ El hero precarga el WebP que corresponde al ancho de pantalla. Las portadas, el 
 ## Formulario
 
 1. Crea en Formspree un formulario para JustAura y verifica justaura.studio@gmail.com como destino.
-2. El endpoint https://formspree.io/f/mnpvjezn está configurado en integraciones.js.
+2. El endpoint https://formspree.io/f/mnpvjezn está configurado en el atributo action del formulario en index.html.
 3. Activa el filtro antispam en el proveedor. El formulario web ya incluye un honeypot y límites de longitud.
 4. Envía una consulta de prueba, verifica el registro en Formspree y comprueba la entrega en Gmail. El correo directo permanece visible como vía de contacto.
 

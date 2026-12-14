@@ -181,6 +181,7 @@ header{position:absolute;top:0;height:80px;padding-inline:clamp(18px,5vw,82px);l
 .hero h1 em{color:#e8bc93;font-weight:normal}
 .hero p{color:#eee4d7;font-size:clamp(13px,1.5vw,16px);margin:0;max-width:35ch;line-height:1.5}
 .hero-action{display:inline-flex;align-items:center;gap:20px;border:1px solid #f4ead48c;color:inherit;padding:12px 17px;border-radius:24px;text-decoration:none}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .hero-action:hover{background:#f4ead4;color:#181312}
 .opening{display:block}.opening h2{font:normal clamp(32px,5vw,62px)/1 Georgia,serif;margin:0 0 20px}.reel{scroll-margin-top:18px}
 @media(max-width:650px){header{height:64px}.hero{min-height:72svh;background-position:65% center}.hero h1{font-size:clamp(55px,13vw,86px)}}
@@ -216,7 +217,7 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 .studio-grid h3{margin:0 0 8px;font-size:clamp(19px,2.2vw,28px);font-weight:500}
 .studio-grid p,.contact-lead{color:#bdbbb2;line-height:1.55;margin:0;max-width:45ch}
 .contact-lead{margin-bottom:18px}
-.contact-action{margin:0 0 28px;min-height:44px}
+.contact-email{margin:0 0 28px;min-height:44px}
 @media(max-width:650px){.studio-grid{grid-template-columns:1fr}}
 .service-example{display:inline-flex;align-items:center;min-height:44px;color:#f3ede0;text-underline-offset:4px}.case[id]{scroll-margin-top:20px}
 /* Hero a pantalla completa. */
@@ -229,29 +230,32 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
   .hero-disciplines span+span::before{content:none}
   .hero-disciplines span:last-child{grid-column:1/-1}
 }
-.contact-form{display:grid;gap:14px;max-width:520px;margin-bottom:28px}.contact-form label{display:grid;gap:6px}.contact-form input,.contact-form textarea{font:inherit;color:inherit;background:#17140f;border:1px solid #74716a;padding:10px;width:100%}.contact-form textarea{min-height:110px}.contact-form button{min-height:44px;justify-self:start}
+.contact-form{scroll-margin-top:24px;display:grid;gap:14px;max-width:520px;margin-bottom:28px}.contact-form label{display:grid;gap:6px}.contact-form input,.contact-form textarea{font:inherit;color:inherit;background:#17140f;border:1px solid #74716a;padding:10px;width:100%}.contact-form textarea{min-height:110px}.contact-form button{min-height:44px;justify-self:start}.contact-form :focus-visible{outline:3px solid #dfb963;outline-offset:3px}.contact-form [role=status]{margin:0}
 </style>
 </head>
 <body>
 <main><header><a class="studio" href="#hero-title"><img src="cobre-assets/firma.webp" alt="JustAura Studio" width="440" height="160"></a><div class="links"><a href="#projects-title">Proyectos</a><a href="#contacto">Contacto</a></div></header><section class="hero" aria-labelledby="hero-title">
 <div class="hero-inner"><p class="hero-disciplines"><span>Dirección creativa</span> <span>Motion design</span> <span>Producción audiovisual</span></p>
 <h1 id="hero-title" lang="en">Designed to be felt</h1>
-<a class="hero-action" href="#inicio">Ver showreel <span aria-hidden="true">↓</span></a>
+<div class="hero-actions">
+  <a class="hero-action" href="#inicio">Ver showreel <span aria-hidden="true">↓</span></a>
+  <a class="hero-action contact-action" href="#consulta">Hablemos de tu proyecto</a>
+</div>
 </div></section>
 <section class="work studio-offer" aria-labelledby="servicios">
   <h2 id="servicios">Servicios</h2>
   <div class="studio-grid">
-    <div><h3>Dirección creativa y producción comercial</h3><p>Presentación de productos con color, tipografía y movimiento.</p><a class="service-example" href="#biovantix">Ver Biovantix</a></div>
+    <div><h3>Dirección creativa y producción comercial</h3><p>Presentación de productos con color, tipografía y movimiento.</p><a class="service-example" href="/proyectos/biovantix/">Ver Biovantix</a></div>
     <div><h3>Motion design e identidad animada</h3><p>Adaptación de una identidad existente para que funcione en movimiento.</p><a class="service-example" href="#sanando-en-voz-alta">Ver Sanando en Voz Alta</a></div>
-    <div><h3>Animación de producto e interfaz</h3><p>Demostraciones animadas que explican cómo funciona un producto o una interfaz.</p><a class="service-example" href="#eco-scan">Ver Eco Scan</a></div>
+    <div><h3>Animación de producto e interfaz</h3><p>Demostraciones animadas que explican cómo funciona un producto o una interfaz.</p><a class="service-example" href="/proyectos/eco-scan/">Ver Eco Scan</a></div>
     <div><h3>Narrativa audiovisual y efectos visuales</h3><p>Escenas en las que el montaje y los efectos visuales dan forma al relato.</p><a class="service-example" href="#protocolo-cero">Ver Protocolo Cero</a></div>
   </div>
 </section>
 <div class="opening"><h2>Showreel</h2><section class="reel" id="inicio" aria-label="Showreel"><div class="screen"><button class="cover" type="button"><span class="play-icon" aria-hidden="true">▶</span><small>Reproducir showreel</small></button>
 <video controls muted playsinline preload="none" aria-label="Showreel de JustAura Studio"></video></div>
 <p class="media-status" role="status" hidden></p>
-<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article class="case bio" id="biovantix"><video controls playsinline preload="none" poster="cobre-assets/bio-producto.webp" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"><track kind="captions" src="cobre-assets/biovantix-es.vtt" srclang="es" label="Español"></video><div class="case-copy"><h3>Biovantix</h3><p class="project-meta">47 s · Comercial de producto · Creación integral</p><p>Una línea de productos presentada a través de color, tipografía y movimiento.</p></div></article>
-<article class="case eco" id="eco-scan"><video controls playsinline preload="none" poster="cobre-assets/eco-scan.webp" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><div class="case-copy"><h3>Eco Scan</h3><p class="project-meta">1 min · Diseño de interfaz · Creación integral</p><p>Del giro del teléfono a la lectura del producto en pantalla.</p><img src="cobre-assets/eco-detalle.webp" alt="Teléfono en movimiento en Eco Scan" loading="lazy" width="900" height="506"></div></article>
+<footer><span id="info" aria-live="polite"></span><nav aria-label="Formato del showreel"><button id="h" type="button">Horizontal</button><button id="v" type="button">Vertical</button></nav><a id="direct">Abrir video</a></footer></section></div><section class="work" aria-labelledby="projects-title"><h2 id="projects-title">Proyectos seleccionados</h2><p class="author">Soy Jordy Alejandro. Creé estas cuatro piezas de principio a fin, desde la planeación hasta la entrega final.</p><div class="projects"><article class="case bio" id="biovantix"><video controls playsinline preload="none" poster="cobre-assets/bio-producto.webp" src="videos/comercial_biovantix_v1 (1080p).mp4" aria-label="Biovantix, proyecto completo"><track kind="captions" src="cobre-assets/biovantix-es.vtt" srclang="es" label="Español"></video><div class="case-copy"><h3>Biovantix</h3><p class="project-meta">47 s · Comercial de producto · Creación integral</p><p>Una línea de productos presentada a través de color, tipografía y movimiento.</p><a class="service-example" href="/proyectos/biovantix/">Ver el caso Biovantix</a></div></article>
+<article class="case eco" id="eco-scan"><video controls playsinline preload="none" poster="cobre-assets/eco-scan.webp" src="videos/eco scan.mp4" aria-label="Eco Scan, proyecto completo"></video><div class="case-copy"><h3>Eco Scan</h3><p class="project-meta">1 min · Diseño de interfaz · Creación integral</p><p>Del giro del teléfono a la lectura del producto en pantalla.</p><a class="service-example" href="/proyectos/eco-scan/">Ver el caso Eco Scan</a><img src="cobre-assets/eco-detalle.webp" alt="Teléfono en movimiento en Eco Scan" loading="lazy" width="900" height="506"></div></article>
 <article class="case protocolo" id="protocolo-cero"><video controls playsinline preload="none" poster="cobre-assets/protocolo.webp" src="videos/PROTOCOLO CERO.mp4" aria-label="Protocolo Cero, proyecto completo"></video><div class="case-copy"><h3>Protocolo Cero</h3><p class="project-meta">10 s · Narrativa y efectos visuales · Creación integral</p><p>Un escaneo invade el plano y se rompe en partículas.</p></div></article>
 <article class="case sanando" id="sanando-en-voz-alta"><video controls playsinline preload="none" poster="cobre-assets/sanando.webp" src="videos/sanando_en_voz_alta_v1 (2160p).mp4" aria-label="Sanando en Voz Alta, proyecto completo"></video><div class="case-copy"><h3>Sanando en Voz Alta</h3><p class="project-meta">10 s · Adaptación del logo y animación</p><p>Recibí el logo original, lo corregí y adapté para animarlo.</p><img src="cobre-assets/sanando-relieve.webp" alt="Relieve del logo antes del revelado" loading="lazy" width="900" height="506"></div></article></div></section>
 <section class="work studio-process" aria-labelledby="proceso">
@@ -263,7 +267,15 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
     <li><h3>Entrega</h3><p>Reviso la pieza final y preparo las versiones para los formatos acordados.</p></li>
   </ol>
 </section>
-<section class="work" aria-labelledby="contacto"><h2 id="contacto">Contacto</h2><p class="contact-lead">Cuéntame qué necesitas producir, para qué plataforma y cuándo debe estar listo.</p><a class="hero-action contact-action" href="mailto:justaura.studio@gmail.com">Iniciar un proyecto</a><div class="contacts"><div><h3>JustAura Studio</h3><a href="mailto:justaura.studio@gmail.com">justaura.studio@gmail.com</a><a href="https://www.instagram.com/justaura.studio/">Instagram · @justaura.studio</a></div><div><h3>Jordy Alejandro</h3><a href="mailto:jordyalejandro1994@gmail.com">jordyalejandro1994@gmail.com</a><a href="https://www.instagram.com/jordy_alejandr0/">Instagram · @jordy_alejandr0</a></div></div></section></main>
+<section class="work" aria-labelledby="contacto"><h2 id="contacto">Contacto</h2><p class="contact-lead">Cuéntame qué necesitas producir, para qué plataforma y cuándo debe estar listo.</p><form id="consulta" class="contact-form" aria-label="Consulta de proyecto" action="https://formspree.io/f/mnpvjezn" method="post">
+  <label>Nombre <input name="name" autocomplete="name" maxlength="100" required></label>
+  <label>Correo <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+  <label>Proyecto <textarea name="message" maxlength="3000" required></textarea></label>
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+  <button type="submit">Enviar consulta</button>
+  <p role="status"></p>
+</form>
+<a class="hero-action contact-action contact-email" href="mailto:justaura.studio@gmail.com">Escribir por correo</a><div class="contacts"><div><h3>JustAura Studio</h3><a href="mailto:justaura.studio@gmail.com">justaura.studio@gmail.com</a><a href="https://www.instagram.com/justaura.studio/">Instagram · @justaura.studio</a></div><div><h3>Jordy Alejandro</h3><a href="mailto:jordyalejandro1994@gmail.com">jordyalejandro1994@gmail.com</a><a href="https://www.instagram.com/jordy_alejandr0/">Instagram · @jordy_alejandr0</a></div></div></section></main>
 <script>
 
 const films = {

@@ -1,8 +1,6 @@
 'use strict';
 
-// Public identifiers. Keep these empty until the accounts are configured.
 const measurementId = 'G-3KS51271YP';
-const formId = 'mnpvjezn';
 
 function reportEvent(name) {
   if (typeof window.gtag === 'function') window.gtag('event', name);
@@ -12,7 +10,7 @@ if (/^G-[A-Z0-9]+$/.test(measurementId)) {
   const key = 'justaura-analytics';
   const consent = document.createElement('button');
   consent.type = 'button';
-  document.querySelector('.contacts').after(consent);
+  document.querySelector('[data-analytics-controls], .contacts').after(consent);
   function startAnalytics() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
@@ -30,21 +28,14 @@ if (/^G-[A-Z0-9]+$/.test(measurementId)) {
     localStorage.setItem(key, enabled ? 'no' : 'yes');
     location.reload();
   };
-  document.querySelector('.reel video').addEventListener('playing', () => reportEvent('showreel_start'), { once: true });
-  document.querySelector('.contact-action').addEventListener('click', () => reportEvent('contact_click'));
+  document.querySelector('.reel video')?.addEventListener('playing', () => reportEvent('showreel_start'), { once: true });
+  document.querySelectorAll('.contact-action').forEach(link => {
+    link.addEventListener('click', () => reportEvent('contact_click'));
+  });
 }
 
-if (/^[a-z0-9]+$/.test(formId)) {
-  const form = document.createElement('form');
-  form.className = 'contact-form';
-  form.action = 'https://formspree.io/f/' + formId;
-  form.method = 'post';
-  form.innerHTML = `<label>Nombre <input name="name" autocomplete="name" maxlength="100" required></label>
-    <label>Correo <input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-    <label>Proyecto <textarea name="message" maxlength="3000" required></textarea></label>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-    <button type="submit">Enviar consulta</button><p role="status"></p>`;
-  document.querySelector('.contact-action').after(form);
+const form = document.querySelector('.contact-form');
+if (form) {
   form.addEventListener('submit', async event => {
     event.preventDefault();
     const status = form.querySelector('[role=status]');
