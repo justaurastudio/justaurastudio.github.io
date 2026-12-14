@@ -320,9 +320,13 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 <section class="work portfolio" aria-labelledby="projects-title">
   <div class="section-heading">
     <h2 id="projects-title">Proyectos <em>seleccionados</em></h2>
-    <p>Comerciales, interfaces e identidades en movimiento.</p>
+    <div class="portfolio-controls" hidden>
+      <output id="portfolio-position" aria-live="polite">1 de 4 · Biovantix</output>
+      <button type="button" aria-label="Proyecto anterior" aria-controls="portfolio-track" aria-disabled="true" data-project-step="-1"><span aria-hidden="true">←</span></button>
+      <button type="button" aria-label="Proyecto siguiente" aria-controls="portfolio-track" data-project-step="1"><span aria-hidden="true">→</span></button>
+    </div>
   </div>
-  <div class="portfolio-grid">
+  <div class="portfolio-track" id="portfolio-track" role="group" aria-label="Carrusel de proyectos" tabindex="0">
     <article class="portfolio-card portfolio-featured" id="biovantix">
       <a href="/proyectos/biovantix/" class="portfolio-link">
         <div class="portfolio-frame"><img src="cobre-assets/bio-producto.webp" alt="" width="960" height="541" loading="lazy" decoding="async"></div>
@@ -397,6 +401,57 @@ nav[aria-label="Formato del showreel"] button{min-height:44px}
 </div>
 <div class="contacts"><div><h3>JustAura Studio</h3><a href="mailto:justaura.studio@gmail.com">justaura.studio@gmail.com</a><a href="https://www.instagram.com/justaura.studio/">Instagram · @justaura.studio</a></div><div><h3>Jordy Alejandro</h3><a href="mailto:jordyalejandro1994@gmail.com">jordyalejandro1994@gmail.com</a><a href="https://www.instagram.com/jordy_alejandr0/">Instagram · @jordy_alejandr0</a></div></div></section></main>
 <script>
+
+const projectTrack = document.querySelector('#portfolio-track');
+const projectCards = [...projectTrack.children];
+const projectControls = document.querySelector('.portfolio-controls');
+const projectPosition = document.querySelector('#portfolio-position');
+const projectButtons = [...projectControls.querySelectorAll('button')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let currentProject = 0;
+let projectScrollTimer;
+
+function projectOffset(card) {
+  return card.getBoundingClientRect().left - projectTrack.getBoundingClientRect().left + projectTrack.scrollLeft;
+}
+
+function setProject(index) {
+  currentProject = index;
+  const title = projectCards[index].querySelector('h3').textContent;
+  const label = `${index + 1} de ${projectCards.length} · ${title}`;
+  if (projectPosition.textContent !== label) projectPosition.textContent = label;
+  projectButtons[0].setAttribute('aria-disabled', String(index === 0));
+  projectButtons[1].setAttribute('aria-disabled', String(index === projectCards.length - 1));
+}
+
+function goToProject(index) {
+  if (index < 0 || index >= projectCards.length || index === currentProject) return;
+  setProject(index);
+  projectTrack.scrollTo({
+    left: projectOffset(projectCards[index]),
+    behavior: reducedMotion.matches ? 'instant' : 'smooth',
+  });
+}
+
+projectButtons.forEach(button => {
+  button.addEventListener('click', () => goToProject(currentProject + Number(button.dataset.projectStep)));
+});
+projectTrack.addEventListener('keydown', event => {
+  if (event.target !== projectTrack) return;
+  const destinations = {ArrowLeft: currentProject - 1, ArrowRight: currentProject + 1, Home: 0, End: projectCards.length - 1};
+  if (!Object.hasOwn(destinations, event.key)) return;
+  event.preventDefault();
+  goToProject(destinations[event.key]);
+});
+projectTrack.addEventListener('scroll', () => {
+  clearTimeout(projectScrollTimer);
+  projectScrollTimer = setTimeout(() => {
+    const closest = projectCards.reduce((best, card, index) =>
+      Math.abs(projectOffset(card) - projectTrack.scrollLeft) < Math.abs(projectOffset(projectCards[best]) - projectTrack.scrollLeft) ? index : best, 0);
+    setProject(closest);
+  }, 120);
+}, {passive: true});
+projectControls.hidden = false;
 
 const films = {
  h: {file:'videos/JUST_AURA_SHOWREEL_HORIZONTAL_V13.mp4', poster:'cobre-assets/horizontal.webp', label:'Showreel · 30 s'},
