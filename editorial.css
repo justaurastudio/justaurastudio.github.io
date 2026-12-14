@@ -1,0 +1,133 @@
+/* Editorial sections below the copper hero. */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px 36px;
+  margin-bottom: clamp(22px, 4vw, 48px);
+}
+.section-heading h2, .contact-intro h2 {
+  margin: 0;
+  font: normal clamp(38px, 6vw, 90px)/.94 Georgia, serif;
+  letter-spacing: -.065em;
+  text-wrap: balance;
+  scroll-margin-top: 24px;
+}
+.section-heading em, .contact-intro em { color: #edb58e; }
+.section-heading p {
+  max-width: 28ch;
+  margin: 0;
+  color: #d2cbc1;
+  line-height: 1.45;
+}
+.portfolio, .reel-section, .studio-offer, .studio-process, .editorial-contact {
+  padding-block: clamp(34px, 6vw, 94px);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 30px);
+}
+.portfolio-card {
+  --case-surface: #211527;
+  --case-accent: #d7b0e5;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  background: var(--case-surface);
+  border-top: 1px solid var(--case-accent);
+  scroll-margin-top: 24px;
+}
+#biovantix {
+  --case-surface: #331417;
+  --case-accent: #ffaaa1;
+  grid-column: 1 / -1;
+}
+#eco-scan { --case-surface: #15241d; --case-accent: #a8d7b9; }
+#protocolo-cero { --case-surface: #191d2b; --case-accent: #b1bdf2; }
+#sanando-en-voz-alta { grid-column: 1 / -1; }
+.portfolio-link { display: block; text-decoration: none; color: inherit; }
+.portfolio-link:focus-visible { outline-offset: -4px; }
+.portfolio-frame { aspect-ratio: 16 / 9; overflow: hidden; background: #100e0d; }
+.portfolio-frame img, .portfolio-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+.portfolio-link img { transition: transform .4s ease; }
+.portfolio-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 14px;
+  padding: clamp(20px, 3vw, 38px);
+}
+.portfolio-caption h3 {
+  font: normal clamp(30px, 4vw, 64px)/.98 Georgia, serif;
+  letter-spacing: -.05em;
+  margin: 8px 0 10px;
+}
+.portfolio-caption p { max-width: 30ch; margin: 0; color: #e8ddd8; line-height: 1.45; }
+.portfolio-caption .project-discipline, .portfolio-caption > span { color: var(--case-accent); }
+.project-discipline { font-size: .875rem; }
+.portfolio-caption > span { font-size: 1.35rem; }
+.reel-section .screen { border: 1px solid #a36a495c; }
+.reel-section .reel footer { padding-block: 8px; }
+.studio-offer, .studio-process {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 24px clamp(18px, 5vw, 80px);
+}
+.studio-offer .studio-grid { grid-template-columns: 1fr; gap: 0; }
+.studio-offer .studio-grid > div, .studio-process li {
+  border-top: 1px solid #a36a4960;
+  padding: 18px 0 12px;
+}
+.studio-offer h3, .studio-process h3 {
+  color: #f3ede0;
+  font: normal clamp(23px, 3vw, 38px)/1.08 Georgia, serif;
+  letter-spacing: -.025em;
+}
+.studio-offer .service-example { color: #edb58e; }
+.contact-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 80px);
+  padding: clamp(20px, 5vw, 72px);
+  background: #251813;
+  border-top: 1px solid #cf9973;
+}
+.contact-intro h2 { margin-bottom: 20px; }
+.contact-intro .contact-email { color: #edb58e; display: inline-flex; align-items: center; margin: 0; }
+.contact-panel .contact-form { max-width: none; margin: 0; }
+.contact-panel .contact-form input, .contact-panel .contact-form textarea {
+  background: #120d0a;
+  border-color: #9f7862;
+}
+.contact-panel .contact-form button {
+  background: #edb58e;
+  border-color: transparent;
+  color: #22150e;
+  padding-inline: 18px;
+}
+.editorial-contact .contacts { padding-top: 24px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .portfolio-link:hover img { transform: scale(1.025); }
+}
+@media (min-width: 761px) {
+  .portfolio-featured .portfolio-link, #sanando-en-voz-alta {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(210px, 1fr);
+    align-items: stretch;
+  }
+  #sanando-en-voz-alta { grid-template-columns: minmax(210px, 1fr) minmax(0, 1.65fr); }
+  #sanando-en-voz-alta .portfolio-frame { grid-column: 2; grid-row: 1; }
+  #sanando-en-voz-alta .portfolio-caption { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 760px) {
+  .section-heading { display: block; }
+  .section-heading p { margin-top: 12px; }
+  .portfolio-grid, .studio-offer, .studio-process, .contact-panel { grid-template-columns: 1fr; }
+}
